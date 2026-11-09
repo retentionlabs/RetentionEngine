@@ -41,6 +41,28 @@ looks like lost capacity rather than under-training. This is the baseline
 that stage 2 (attaching a Titans-style memory module in place of the removed
 layers) needs to beat.
 
+### Downstream (lm-eval-harness, 0-shot, acc_norm where defined)
+
+Same three models as above; `eval_downstream.py`, batch 32, one H200 (~25 min).
+
+| task | baseline | trimmed | restored |
+|---|---|---|---|
+| hellaswag | 0.7497 | 0.5145 | 0.6586 |
+| arc_easy | 0.8081 | 0.5434 | 0.7319 |
+| arc_challenge | 0.5648 | 0.3746 | 0.4787 |
+| piqa | 0.7748 | 0.6632 | 0.7323 |
+| winogrande | 0.6772 | 0.6298 | 0.6811 |
+| mmlu | 0.7299 | 0.7299 | 0.7240 |
+
+- The damage is task-dependent: completion-style tasks drop hard (hellaswag
+  −23.5 pt, arc_easy −26.5 pt) while MMLU is essentially untouched by
+  removing layers 31–34 (0.7299 → 0.7299 is an aggregate coincidence — 55 of
+  61 subtasks move, in both directions — but the net effect is ~0), which is
+  consistent with factual-knowledge probes relying on earlier/mid layers.
+- KD restores 55–71% of each drop (arc_easy 71%, piqa/hellaswag ~62%,
+  arc_challenge 55%) and winogrande fully, mirroring the PPL picture:
+  most but not all of the capability comes back.
+
 ### Shakedown: Qwen3-1.7B, remove 4 layers, 500 KD steps
 
 PPL 15.93 → 109.52 → 43.18, agreement 0.433 → 0.657 (24.4 min).

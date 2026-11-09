@@ -1,2 +1,3 @@
 - 2026-11-06 13:23 | Qwen/Qwen3-1.7B | -4 layers | 500 steps | PPL base 15.93 / trim 109.52 / restored 43.18 | agree trim 0.433 / restored 0.657 | 24.4 min | experiments/results/shakedown-qwen3-1p7b
 - 2026-11-06 17:12 | Qwen/Qwen3-8B | -4 layers | 3000 steps | PPL base 9.30 / trim 50.29 / restored 21.20 | agree trim 0.513 / restored 0.752 | 226.7 min | experiments/results/main-qwen3-8b-r4-s3000
+- 2026-11-09 11:21 | downstream Qwen/Qwen3-8B vs trim/restore | tasks hellaswag,arc_easy,arc_challenge,piqa,winogrande,mmlu | limit None | experiments/results/downstream-qwen3-8b
