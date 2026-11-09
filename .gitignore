@@ -175,3 +175,17 @@ cython_debug/
 
 # Pretraining
 pretrained/
+
+# Dependency lock (library: not committed)
+uv.lock
+
+# Generated datasets
+data/
+
+# Experiment outputs: keep metrics, ignore checkpoints / trainer state
+experiments/results/**
+!experiments/results/LOG.md
+!experiments/results/*/
+!experiments/results/*/metrics.json
+!experiments/results/*/downstream.json
+!experiments/results/*/*_full.json
